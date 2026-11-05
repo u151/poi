@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class AnimControl : MonoBehaviour
 {
@@ -11,10 +12,7 @@ public class AnimControl : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKey(KeyCode.W))
-        {
-            animator.Play("Run_guard_AR");
-            Debug.Log("Enterを押した！");
-        }
+        bool isRunning = Keyboard.current.wKey.isPressed;
+        animator.SetBool("IsRunning", isRunning);
     }
 }
