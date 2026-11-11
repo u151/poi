@@ -787,7 +787,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
   mainCamera: {fileID: 1296386335}
-  speed: 50
+  speed: 5
   xAdjust: 0
   yAdjust: 3
   zAdjust: -5
