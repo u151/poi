@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -24,5 +25,7 @@ public class AnimControl : MonoBehaviour
         //animator.SetBool("Backwalk", Backwalk);
         bool Running = Keyboard.current.wKey.isPressed && Keyboard.current.shiftKey.isPressed;
         animator.SetBool("Running", Running);
+        if(Mouse.current.leftButton.wasPressedThisFrame)
+        animator.SetTrigger("Attack");
     }
 }
