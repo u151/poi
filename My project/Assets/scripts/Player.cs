@@ -15,8 +15,21 @@ public class PlayerMove : MonoBehaviour
     private float jumpAngle = 0f;   // Sinに入れる角度（0 ～ π）
     private bool isJumping = false; // ジャンプ中かどうか
 
+    private Rigidbody rb;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+    }
     void Update()
     {
+
         var kb = Keyboard.current;
         if (kb == null) return;
 
@@ -50,7 +63,7 @@ public class PlayerMove : MonoBehaviour
         if (isJumping)
         {
             // 角度を少しずつ増やす（π = 約3.14 まで）
-            jumpAngle += Time.deltaTime * 1f;
+            jumpAngle += Time.deltaTime * 5f;
 
             if (jumpAngle >= Mathf.PI)
             {
