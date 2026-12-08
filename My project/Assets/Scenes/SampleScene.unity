@@ -277,8 +277,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HordeShell
   mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
   material: {fileID: 2100000, guid: 5ed3e68e6f15fe4489b6b9714b5eb25c, type: 2}
-  spawnCount: 20
-  groundY: 0.5
+  spawnCount: 2000
+  groundY: 1.1
   player: {fileID: 2087074171}
   obstacleMask:
     serializedVersion: 2
