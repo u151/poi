@@ -7,6 +7,7 @@ public class PlayerMove : MonoBehaviour
 
     public float xspeed = 5f;
     public float jumpPower = 1f;
+    public float ATK = 1;
     public float mouseSensitivity = 0.4f;   // マウス視点の感度
     public float xAdjust = 0;
     public float yAdjust = 2;
@@ -49,6 +50,10 @@ public class PlayerMove : MonoBehaviour
         if (kb.sKey.isPressed) z -= 1f;
         if (kb.dKey.isPressed) x += 1f;
         if (kb.aKey.isPressed) x -= 1f;
+        if (mouse.leftButton.isPressed)
+        {
+
+        }
 
         // Shift + W でダッシュ
         float currentSpeed = xspeed;
