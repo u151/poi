@@ -7,7 +7,7 @@ public class PlayerMove : MonoBehaviour
 
     public float xspeed = 5f;
     public float jumpPower = 1f;
-    public float mouseSensitivity = 0.04f;   // マウス視点の感度
+    public float mouseSensitivity = 0.4f;   // マウス視点の感度
     public float xAdjust = 0;
     public float yAdjust = 2;
     public float zAdjust = -3;

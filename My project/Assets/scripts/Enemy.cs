@@ -1,122 +1,46 @@
 using UnityEngine;
-using UnityEngine.AI;
 
-public class Enemy : MonoBehaviour
+// Step 1: 敵が、プレイヤーに向かってまっすぐ歩く
+public class EnemyHorde : MonoBehaviour
 {
-    protected enum State { Patrol, Chase, Attack }
+    public GameObject enemyPrefab;   // 敵にするもの(Cubeなど)
+    public Transform player;         // 追いかける相手
+    public int count = 20;           // 敵の数
+    public float speed = 3f;         // 歩く速さ
+    public Vector2 areaSize = new Vector2(40f, 40f);   // 敵が出る範囲の大きさ(横, 奥行き)
 
-    [Header("ステータス")]
-    public Transform player;
-    public int hp = 3;
-    public int attackDamage = 1;
-    public float moveSpeed = 3.5f;
+    GameObject[] enemies;            // 敵を入れておく箱
 
-    [Header("AI設定")]
-    public float sightRange = 12f;
-    public float sightAngle = 120f;
-    public float attackRange = 1.8f;
-    public float loseRange = 18f;
-    public float patrolRadius = 8f;
-    public float attackCooldown = 1.5f;
-    public LayerMask obstacleMask;
-
-    protected NavMeshAgent agent;
-    protected State state = State.Patrol;
-    protected Vector3 spawnPos;
-    protected float nextAttackTime;
-
-    protected virtual void Start()
+    void Start()
     {
-        agent = GetComponent<NavMeshAgent>();
-        agent.speed = moveSpeed;
-        spawnPos = transform.position;
-
-        if (player == null)
-            player = GameObject.FindWithTag("Player").transform;
-
-        SetRandomPatrolPoint();
-    }
-
-    protected virtual void Update()
-    {
-        float dist = Vector3.Distance(transform.position, player.position);
-
-        switch (state)
+        enemies = new GameObject[count];
+        for (int i = 0; i < count; i++)
         {
-            case State.Patrol:
-                agent.stoppingDistance = 0f;
-                if (!agent.pathPending && agent.remainingDistance < 0.5f)
-                    SetRandomPatrolPoint();
-                if (CanSeePlayer(dist)) state = State.Chase;
-                break;
-
-            case State.Chase:
-                agent.stoppingDistance = attackRange * 0.8f;
-                agent.SetDestination(player.position);
-                if (dist <= attackRange) state = State.Attack;
-                else if (dist > loseRange) state = State.Patrol;
-                break;
-
-            case State.Attack:
-                agent.SetDestination(transform.position);
-                FacePlayer();
-                if (Time.time >= nextAttackTime)
-                {
-                    nextAttackTime = Time.time + attackCooldown;
-                    Attack();
-                }
-                if (dist > attackRange * 1.2f) state = State.Chase;
-                break;
+            // このオブジェクトを中心にした四角の中の、ランダムな場所に出す
+            Vector3 center = transform.position;
+            Vector3 pos = new Vector3(
+                center.x + Random.Range(-areaSize.x / 2f, areaSize.x / 2f),
+                1.0f,
+                center.z + Random.Range(-areaSize.y / 2f, areaSize.y / 2f));
+            enemies[i] = Instantiate(enemyPrefab, pos, Quaternion.identity);
         }
     }
 
-    // 子クラスで上書きする：攻撃の中身
-    protected virtual void Attack()
+    // シーンビューに、敵が出る範囲を緑の枠で表示する(ゲーム中には出ない)
+    void OnDrawGizmos()
     {
-        Debug.Log($"{name} の近接攻撃！ ダメージ {attackDamage}");
-        // ここにプレイヤーのHPを減らす処理
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireCube(transform.position, new Vector3(areaSize.x, 0.1f, areaSize.y));
     }
 
-    // 子クラスで上書きする：被ダメージ
-    public virtual void TakeDamage(int damage)
+    void Update()
     {
-        hp -= damage;
-        state = State.Chase;
-        if (hp <= 0) Die();
-    }
-
-    // 子クラスで上書きする：死亡時の処理
-    protected virtual void Die()
-    {
-        Destroy(gameObject);
-    }
-
-    protected bool CanSeePlayer(float dist)
-    {
-        if (dist > sightRange) return false;
-
-        Vector3 dir = (player.position - transform.position).normalized;
-        if (Vector3.Angle(transform.forward, dir) > sightAngle * 0.5f) return false;
-
-        Vector3 eye = transform.position + Vector3.up * 1f;
-        if (Physics.Raycast(eye, dir, dist, obstacleMask)) return false;
-
-        return true;
-    }
-
-    protected void FacePlayer()
-    {
-        Vector3 dir = player.position - transform.position;
-        dir.y = 0;
-        if (dir.sqrMagnitude > 0.01f)
-            transform.rotation = Quaternion.Slerp(
-                transform.rotation, Quaternion.LookRotation(dir), 10f * Time.deltaTime);
-    }
-
-    protected void SetRandomPatrolPoint()
-    {
-        Vector3 random = spawnPos + Random.insideUnitSphere * patrolRadius;
-        if (NavMesh.SamplePosition(random, out NavMeshHit hit, patrolRadius, NavMesh.AllAreas))
-            agent.SetDestination(hit.position);
+        // 全員を、プレイヤーのほうへ少しずつ動かす
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 target = new Vector3(player.position.x, 0.5f, player.position.z);
+            enemies[i].transform.position =
+                Vector3.MoveTowards(enemies[i].transform.position, target, speed * Time.deltaTime);
+        }
     }
 }
