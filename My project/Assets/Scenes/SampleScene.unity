@@ -1173,9 +1173,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3f8c0202b241cc42aaacfa570dadade, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  stopdistance: 1.5
+  stopdistance: 1
   ESpeed: 3
   player: {fileID: 2087074171}
+  separateRadius: 1
+  separatePower: 3
 --- !u!1 &1843240973
 GameObject:
   m_ObjectHideFlags: 0
@@ -1187,7 +1189,7 @@ GameObject:
   - component: {fileID: 1843240975}
   - component: {fileID: 1843240974}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Spawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
