@@ -2,7 +2,7 @@ using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 // Step 1: 敵が、プレイヤーに向かってまっすぐ歩く
-public class EnemyHorde : MonoBehaviour
+public class Enemy : MonoBehaviour
 {
     public float stopdistance = 1.5f;
     public float ESpeed = 3f;
