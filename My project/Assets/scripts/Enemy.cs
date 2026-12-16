@@ -6,8 +6,8 @@ public class Enemy : MonoBehaviour
     public float stopdistance = 1.5f;
     public float ESpeed = 3f;
     public Transform player;
-    public float separateRadius = 1f;
-    public float separatePower = 3f;
+    public float separateRadius = 1.2f;
+    public float separatePower = 8f;
 
     void Start()
     {
@@ -36,8 +36,13 @@ public class Enemy : MonoBehaviour
             Vector3 away = transform.position - other.transform.position;
             away.y = 0;
             float d = away.magnitude;
+            if (d < separateRadius && d > 0.0001f)
+            {
+                push += away.normalized * (1f - d / separateRadius);
+            }
         }
-        velocity = move;
+        velocity = move + push * separatePower;
+        velocity = Vector3.ClampMagnitude(velocity, ESpeed);
         transform.position += velocity * Time.deltaTime;
         
 
