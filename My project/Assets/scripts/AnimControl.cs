@@ -12,26 +12,18 @@ public class AnimControl : MonoBehaviour
 
     void Update()
     {
-        bool isRunning = Keyboard.current.wKey.isPressed && Keyboard.current.shiftKey.isPressed;
-        animator.SetBool("IsRunning", isRunning);
-        bool walk = Keyboard.current.wKey.isPressed || Keyboard.current.dKey.isPressed || Keyboard.current.aKey.isPressed || Keyboard.current.sKey.isPressed;
-        animator.SetBool("walk", walk);
-        //bool Rightwalk = Keyboard.current.dKey.isPressed;
-        //animator.SetBool("Rightwalk", Rightwalk);
-        //bool Leftwalk = Keyboard.current.aKey.isPressed;
-        //animator.SetBool("Leftwalk", Leftwalk);
-        //bool Backwalk = Keyboard.current.sKey.isPressed;
-        //animator.SetBool("Backwalk", Backwalk);
-        bool Running = Keyboard.current.wKey.isPressed && Keyboard.current.shiftKey.isPressed;
-        animator.SetBool("Running", Running);
+        var kb = Keyboard.current;
+        if (kb == null || animator == null) return;
 
-        // 攻撃アニメーションは、ここではクリックを見ない。
-        // PlayerMove が「攻撃が成立した」ときに、PlayAttack() を呼ぶ。
+        bool running = kb.wKey.isPressed && kb.shiftKey.isPressed;
+        bool walk = kb.wKey.isPressed || kb.aKey.isPressed || kb.sKey.isPressed || kb.dKey.isPressed;
+        animator.SetBool("IsRunning", running);
+        animator.SetBool("Running", running);
+        animator.SetBool("walk", walk);
     }
 
-    // PlayerMove から呼ぶ(クールダウンが終わっているときだけ呼ばれる)
     public void PlayAttack()
     {
-        animator.SetTrigger("Attack");
+        if (animator != null) animator.SetTrigger("Attack");
     }
 }

@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: b3f8c0202b241cc42aaacfa570dadade
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - player: {instanceID: 0}
+  - hitEffect: {fileID: 6993243110024588510, guid: 75b60f8ce125ea846a5f271529affa9f, type: 3}
+  - deathEffect: {fileID: 6837684269440459248, guid: 9ab20cdda7b9c904a8038695fc1e7d43, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
